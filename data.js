@@ -68,3 +68,7 @@ const PLAYLISTS = [
   {"title": "Wrong Number, Right Love - Season 1", "id": "PLOnHaJ3xKdR4", "cover": "HdjiCXuLrto"},
   {"title": "आदित्य और रिया की कहानी", "id": "PLLrBsym61_aw", "cover": "MB1bChdauIc"}
 ];
+const STORIES = [
+  {title: "Wrong Number, Right Love", image: "story1.jpg", link: "https://www.youtube.com/playlist?list=PLOnHaJ3xKdR4"},
+  {title: "Aditya aur Riya", image: "story2.jpg", link: "https://www.youtube.com/playlist?list=PLLrBsym61_aw"},
+];
