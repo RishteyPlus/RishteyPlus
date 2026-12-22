@@ -54,3 +54,14 @@ $("playGrid").replaceChildren(...PLAYLISTS.map(p => {
 }));
 
 if (adsOn) document.querySelectorAll(".ad").forEach(a => a.hidden = false);
+
+
+
+
+$("storyRow").replaceChildren(...STORIES.map(s => {
+  const a = el("a", {className: "story", href: s.link, target: "_blank", rel: "noopener"});
+  const img = el("img", {src: s.image, alt: "", loading: "lazy"});
+  img.onerror = () => img.remove();
+  a.append(img, el("span", {textContent: s.title}));
+  return a;
+}));
