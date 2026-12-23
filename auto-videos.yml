@@ -1,0 +1,59 @@
+name: Auto videos
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Naye videos jodein
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request
+          import xml.etree.ElementTree as ET
+          ID = "zAgWf8mf-BjyhXpcbHMAIA"
+          ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+          data = open("data.js", encoding="utf-8").read()
+          ok = 0
+          for prefix, name in (("UULF", "VIDEOS"), ("UUSH", "SHORTS")):
+              url = "https://www.youtube.com/feeds/videos.xml?playlist_id=" + prefix + ID
+              try:
+                  root = ET.fromstring(urllib.request.urlopen(url, timeout=30).read())
+              except Exception as e:
+                  print(name, "feed nahi mila:", e)
+                  continue
+              ok += 1
+              lines = ""
+              for entry in root.findall("a:entry", ns):
+                  vid = entry.findtext("yt:videoId", namespaces=ns)
+                  if vid in data:
+                      continue
+                  item = {"title": entry.findtext("a:title", namespaces=ns), "id": vid}
+                  if name == "VIDEOS":
+                      t = item["title"]
+                      item["series"] = ("Wrong Number" if re.search("wrong number", t, re.I)
+                          else "Aditya aur Riya" if "आदित्य" in t
+                          else "Songs" if "song" in t.lower() else "Naye")
+                  lines += "  " + json.dumps(item, ensure_ascii=False) + ",\n"
+              data, n = re.subn(r"(const %s = \[[ \t]*\r?\n)" % name, lambda m: m[1] + lines, data)
+              if n != 1:
+                  raise SystemExit("data.js mein " + name + " list nahi mili")
+          if not ok:
+              raise SystemExit("Dono feeds nahi mile")
+          open("data.js", "w", encoding="utf-8").write(data)
+          PY
+      - name: Save aur publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "auto-videos"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -am "Naye videos"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
