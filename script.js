@@ -65,3 +65,6 @@ $("storyRow").replaceChildren(...STORIES.map(s => {
   a.append(img, el("span", {textContent: s.title}));
   return a;
 }));
+
+
+show("latest", [VIDEOS[0]]);
