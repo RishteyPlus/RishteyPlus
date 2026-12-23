@@ -3,6 +3,7 @@ const CHANNEL = "https://youtube.com/@rishtey_plus";
 const adsOn = false; // AdSense approval ke baad true karein
 const FEATURED = "HdjiCXuLrto";
 const VIDEOS = [
+  {"title": "Wrong Number... | EP5 | Kya Aarav Karega Shaadi Se Inkaar? Ghar Mein Hai Anjaan Mehmaan !", "id": "ctd5lQOA-GU", "series": "Wrong Number"},
   {"title": "Dil Ki Kahani ❤️ | Official Song | Wrong Number Serial | Meera Aarav", "id": "qbKEJFNnTHY", "series": "Wrong Number"},
   {"title": "Wrong Number... | EP4 | Sara Kaun Hai ? Aarav Ke Ghar Aaya Rishta !", "id": "pJg5Z-_djNE", "series": "Wrong Number"},
   {"title": "Wrong Number... | EP3 | Kya Meera Aarav Ke Bulane Per Jayegi Cafe Na ChahKar Bhi Use Jana Pada !", "id": "S7cBR1MRoGg", "series": "Wrong Number"},
@@ -17,6 +18,11 @@ const VIDEOS = [
   {"title": "Tu Jo Paas Hai | Hindi Love Song | Romantic Song 2026 | Tu Meri Rooh Hai", "id": "W-NtA0oBsrU", "series": "Songs"}
 ];
 const SHORTS = [
+  {"title": "Sirf Cafe Nahi, Restaurant Bhi Mera Hai! 😎☕ | Wrong Number... #Shorts", "id": "b7bv6BqW05U"},
+  {"title": "Jise Samjha Simple Guest, Wahi Cafe Ki Owner Nikli! 😱☕ | Wrong Number... #Shorts", "id": "xqJRYZI4k1A"},
+  {"title": "Sara Ka Kya Raaz Chhupa Rahi Hai Riya? 😱 | Wrong Number... #Shorts", "id": "D2fiVrHzskU"},
+  {"title": "गर्लफ्रेंड का कॉल काटकर बॉस से कॉफी?", "id": "VsnEdn6P5GY"},
+  {"title": "Aarav ab kya karega kya apane hi papa se ladega!", "id": "R6XUquBGgD8"},
   {"title": "क्या सीता को पता चलेगी सूरज की सच्चाई?", "id": "Z1wDGu8MO20"},
   {"title": "माँ-बाप ने तय किया सीता का रिश्ता!", "id": "8EAf0CtEucw"},
   {"title": "kick movie song 🎶🎤", "id": "L1Yqyaxwniw"},
