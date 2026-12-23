@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saare Videos | Rishtey Plus</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="index.html"><img src="logo.png" alt="" width="44" height="44">Rishtey Plus</a><nav><a href="index.html">Home</a></nav></header>
+<main>
+  <section><h2>Saare Videos</h2><div id="v" class="grid"></div></section>
+  <section id="shorts"><h2>Saare Shorts</h2><div id="s" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))"></div></section>
+</main>
+<script src="data.js"></script>
+<script>
+const make = (tag, props) => Object.assign(document.createElement(tag), props);
+function card(x, tall) {
+  const box = make("article", {className: "card"});
+  const btn = make("button", {className: "thumb", ariaLabel: "Play: " + x.title});
+  if (tall) btn.style.aspectRatio = "9/16";
+  btn.append(make("img", {src: `https://i.ytimg.com/vi/${x.id}/hqdefault.jpg`, alt: "", loading: "lazy"}));
+  btn.onclick = () => {
+    const wrap = make("div", {className: "thumb"});
+    if (tall) wrap.style.aspectRatio = "9/16";
+    wrap.append(make("iframe", {src: `https://www.youtube.com/embed/${x.id}?autoplay=1`, title: x.title,
+      allow: "autoplay; encrypted-media", allowFullscreen: true}));
+    btn.replaceWith(wrap);
+  };
+  box.append(btn, make("p", {textContent: x.title}));
+  return box;
+}
+document.getElementById("v").append(...VIDEOS.map(x => card(x)));
+document.getElementById("s").append(...SHORTS.map(x => card(x, true)));
+</script>
+</body>
+</html>
