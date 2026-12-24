@@ -17,13 +17,15 @@ const VIDEOS = [
   {"title": "❤️ Ulajhe Hain Pyar Mein | Ek Tarfa Ishq Aur Anchaaha Rishta 😱 | Ep 1", "id": "vEUUedf0nzw", "series": "Ulajhe Hain Pyar Mein"},
   {"title": "Tu Jo Paas Hai | Hindi Love Song | Romantic Song 2026 | Tu Meri Rooh Hai", "id": "W-NtA0oBsrU", "series": "Songs"}
 ];
-const SHORTS = [
+const SHORTS = [ 
+
+    {"title": "Dadi Ki Kheer 🥣 | Aarav Ke Saath Kya Hua? 😱", "id": "ncYeXAezWvI"},
   {"title": "Sirf Cafe Nahi, Restaurant Bhi Mera Hai! 😎☕ | Wrong Number... #Shorts", "id": "b7bv6BqW05U"},
   {"title": "Jise Samjha Simple Guest, Wahi Cafe Ki Owner Nikli! 😱☕ | Wrong Number... #Shorts", "id": "xqJRYZI4k1A"},
   {"title": "Sara Ka Kya Raaz Chhupa Rahi Hai Riya? 😱 | Wrong Number... #Shorts", "id": "D2fiVrHzskU"},
   {"title": "गर्लफ्रेंड का कॉल काटकर बॉस से कॉफी?", "id": "VsnEdn6P5GY"},
   {"title": "Aarav ab kya karega kya apane hi papa se ladega!", "id": "R6XUquBGgD8"},
-  {"title": "क्या सीता को पता चलेगी सूरज की सच्चाई?", "id": "Z1wDGu8MO20"},
+
   {"title": "माँ-बाप ने तय किया सीता का रिश्ता!", "id": "8EAf0CtEucw"},
   {"title": "kick movie song 🎶🎤", "id": "L1Yqyaxwniw"},
   {"title": "dahi Puri khate hue mis Priti live !", "id": "IxjaXstNq4k"},
