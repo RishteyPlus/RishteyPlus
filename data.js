@@ -3,6 +3,7 @@ const CHANNEL = "https://youtube.com/@rishtey_plus";
 const adsOn = false; // AdSense approval ke baad true karein
 const FEATURED = "HdjiCXuLrto";
 const VIDEOS = [
+  {"title": "Ek Purani Ghanti Aur 30 Chitthiya | Kya Naina Aaj Bhi Ravi Ka Intezaar Kar Rahi Thi? @Rishtey_Plus ", "id": "qER7oZIXhlc", "series": "Naye"},
   {"title": "Wrong Number... | EP5 | Kya Aarav Karega Shaadi Se Inkaar? Ghar Mein Hai Anjaan Mehmaan !", "id": "ctd5lQOA-GU", "series": "Wrong Number"},
   {"title": "Dil Ki Kahani ❤️ | Official Song | Wrong Number Serial | Meera Aarav", "id": "qbKEJFNnTHY", "series": "Wrong Number"},
   {"title": "Wrong Number... | EP4 | Sara Kaun Hai ? Aarav Ke Ghar Aaya Rishta !", "id": "pJg5Z-_djNE", "series": "Wrong Number"},
@@ -18,6 +19,7 @@ const VIDEOS = [
   {"title": "Tu Jo Paas Hai | Hindi Love Song | Romantic Song 2026 | Tu Meri Rooh Hai", "id": "W-NtA0oBsrU", "series": "Songs"}
 ];
 const SHORTS = [ 
+  {"title": "क्या सीता को पता चलेगी सूरज की सच्चाई? #RishteyPlus", "id": "Z1wDGu8MO20"},
 
     {"title": "Dadi Ki Kheer 🥣 | Aarav Ke Saath Kya Hua? 😱", "id": "ncYeXAezWvI"},
   {"title": "Sirf Cafe Nahi, Restaurant Bhi Mera Hai! 😎☕ | Wrong Number... #Shorts", "id": "b7bv6BqW05U"},
