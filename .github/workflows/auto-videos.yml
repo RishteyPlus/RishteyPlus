@@ -1,7 +1,7 @@
 name: Auto videos
 on:
   schedule:
-    - cron: "17 */3 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,22 +14,39 @@ jobs:
       - name: Naye videos jodein
         run: |
           python3 - <<'PY'
-          import json, re, urllib.request
+          import json, re, time, urllib.request
           import xml.etree.ElementTree as ET
           ID = "zAgWf8mf-BjyhXpcbHMAIA"
+          BASE = "https://www.youtube.com/feeds/videos.xml?"
           ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+
+          def feed(query):
+              for attempt in range(3):
+                  try:
+                      req = urllib.request.Request(BASE + query, headers={"User-Agent": "Mozilla/5.0"})
+                      return ET.fromstring(urllib.request.urlopen(req, timeout=30).read()).findall("a:entry", ns)
+                  except Exception as e:
+                      print(query, "koshish", attempt + 1, "fail:", e)
+                      time.sleep(20)
+              return None
+
+          found = {"VIDEOS": feed("playlist_id=UULF" + ID), "SHORTS": feed("playlist_id=UUSH" + ID)}
+          if None in found.values():
+              backup = feed("channel_id=UC" + ID)
+              if backup is not None:
+                  short = lambda e: "/shorts/" in e.find("a:link", ns).get("href")
+                  if found["VIDEOS"] is None:
+                      found["VIDEOS"] = [e for e in backup if not short(e)]
+                  if found["SHORTS"] is None:
+                      found["SHORTS"] = [e for e in backup if short(e)]
+
           data = open("data.js", encoding="utf-8").read()
-          ok = 0
-          for prefix, name in (("UULF", "VIDEOS"), ("UUSH", "SHORTS")):
-              url = "https://www.youtube.com/feeds/videos.xml?playlist_id=" + prefix + ID
-              try:
-                  root = ET.fromstring(urllib.request.urlopen(url, timeout=30).read())
-              except Exception as e:
-                  print(name, "feed nahi mila:", e)
+          for name, entries in found.items():
+              if entries is None:
+                  print("::warning::" + name + " feed abhi nahi mili, agli baar koshish hogi")
                   continue
-              ok += 1
               lines = ""
-              for entry in root.findall("a:entry", ns):
+              for entry in entries:
                   vid = entry.findtext("yt:videoId", namespaces=ns)
                   if vid in data:
                       continue
@@ -40,11 +57,10 @@ jobs:
                           else "Aditya aur Riya" if "आदित्य" in t
                           else "Songs" if "song" in t.lower() else "Naye")
                   lines += "  " + json.dumps(item, ensure_ascii=False) + ",\n"
+                  print("Naya:", item["title"])
               data, n = re.subn(r"(const %s = \[[ \t]*\r?\n)" % name, lambda m: m[1] + lines, data)
               if n != 1:
                   raise SystemExit("data.js mein " + name + " list nahi mili")
-          if not ok:
-              raise SystemExit("Dono feeds nahi mile")
           open("data.js", "w", encoding="utf-8").write(data)
           PY
       - name: Save aur publish
@@ -57,3 +73,4 @@ jobs:
           git commit -am "Naye videos"
           git push
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          
