@@ -3,6 +3,8 @@ const CHANNEL = "https://youtube.com/@rishtey_plus";
 const adsOn = false; // AdSense approval ke baad true karein
 const FEATURED = "HdjiCXuLrto";
 const VIDEOS = [
+  {"title": "Papa Calling... | Marne Ke 3 Din Baad Aaya Papa Ka Phone 📞👻 | 3D Horror Story", "id": "hoCGodk8ywM", "series": "Naye"},
+  {"title": "Wrong Number... | EP6 Teaser | Pyaar Ya 200 Zindagiyan? @Rishtey_Plus ", "id": "y9DwsdFJ07c", "series": "Wrong Number"},
   {"title": "Ek Purani Ghanti Aur 30 Chitthiya | Kya Naina Aaj Bhi Ravi Ka Intezaar Kar Rahi Thi? @Rishtey_Plus ", "id": "qER7oZIXhlc", "series": "Naye"},
   {"title": "Wrong Number... | EP5 | Kya Aarav Karega Shaadi Se Inkaar? Ghar Mein Hai Anjaan Mehmaan !", "id": "ctd5lQOA-GU", "series": "Wrong Number"},
   {"title": "Dil Ki Kahani ❤️ | Official Song | Wrong Number Serial | Meera Aarav", "id": "qbKEJFNnTHY", "series": "Wrong Number"},
